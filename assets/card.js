@@ -4,6 +4,7 @@ var polePlec = document.getElementById("pole_sex");
 if (polePlec) {
     polePlec.textContent = params.get("sex") === "k" ? "Kobieta" : "Mężczyzna";
 }
+(document.getElementById("countryOfBirth") || {}).textContent = params.get("countryOfBirth");
 
 
 function closePage(){
