@@ -177,9 +177,9 @@ function getRandom(min, max) {
 var params = new URLSearchParams(window.location.search);
 
 function wstaw(nazwa) {
-    var element = document.getElementById("pole_" + pesel);
+    var element = document.getElementById("pole_" + nazwa);
     if (element) {
-        element.textContent = params.get(pesel) || "";
+        element.textContent = params.get(nazwa) || "";
     }
 }
 
