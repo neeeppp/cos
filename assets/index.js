@@ -14,14 +14,25 @@ document.querySelectorAll(".date_input").forEach((element) => {
     })
 })
 
-var sex = "m"
+var sex = localStorage.getItem("plec") || "m";
+var wybranyTekst = document.querySelector(".selected_text");
+
+function pokazPlec() {
+    var opcja = document.getElementById(sex);
+    if (wybranyTekst && opcja) {
+        wybranyTekst.textContent = opcja.textContent.trim();
+    }
+}
 
 document.querySelectorAll(".selector_option").forEach((option) => {
     option.addEventListener('click', () => {
         sex = option.id;
-        document.querySelector(".selected_text").innerHTML = option.innerHTML;
+        localStorage.setItem("plec", sex);
+        pokazPlec();
     })
 })
+
+pokazPlec();
 
 var upload = document.querySelector(".upload");
 var KLUCZ = "zdjecie";
