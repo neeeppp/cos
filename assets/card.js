@@ -1,8 +1,9 @@
 var params = new URLSearchParams(window.location.search);
 localStorage.getItem("zdjecie")
-var confirmElement = document.querySelector(".confirm");
-document.getElementById("pole_sex").textContent =
-    params.get("sex") === "k" ? "Kobieta" : "Mężczyzna";
+var polePlec = document.getElementById("pole_sex");
+if (polePlec) {
+    polePlec.textContent = params.get("sex") === "k" ? "Kobieta" : "Mężczyzna";
+}
 
 function closePage(){
   clearClassList();
