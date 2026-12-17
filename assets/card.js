@@ -115,6 +115,7 @@ if (sex === "m"){
   sex = "Kobieta"
 }
 
+setData("pesel", data['pesel']);
 setData("name", data['name'].toUpperCase());
 setData("surname", data['surname'].toUpperCase());
 setData("nationality", data['nationality'].toUpperCase());
@@ -174,15 +175,3 @@ function setData(id, value){
 function getRandom(min, max) {
   return parseInt(Math.random() * (max - min) + min);
 }
-
-var params = new URLSearchParams(window.location.search);
-
-function wstaw(nazwa) {
-    var element = document.getElementById("pole_" + nazwa);
-    if (element) {
-        element.textContent = params.get(nazwa) || "";
-    }
-}
-
-// jedna linijka na każde pole
-wstaw("pesel");
