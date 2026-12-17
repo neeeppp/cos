@@ -9,7 +9,7 @@ if (polePlec) {
 (document.getElementById("fathersFamilyName") || {}).textContent = params.get("fathersFamilyName");
 (document.getElementById("mothersFamilyName") || {}).textContent = params.get("mothersFamilyName");
 (document.getElementById("birthPlace") || {}).textContent = params.get("birthPlace");
-(document.getElementById("address") || {}).textContent = params.get("address");
+(document.getElementById("adress") || {}).textContent = params.get("adress");
 
 
 function closePage(){
