@@ -1,5 +1,7 @@
 localStorage.getItem("zdjecie")
 var confirmElement = document.querySelector(".confirm");
+document.getElementById("pole_sex").textContent =
+    params.get("sex") === "k" ? "Kobieta" : "Mężczyzna";
 
 function closePage(){
   clearClassList();
