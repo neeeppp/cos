@@ -5,6 +5,11 @@ if (polePlec) {
     polePlec.textContent = params.get("sex") === "k" ? "Kobieta" : "Mężczyzna";
 }
 (document.getElementById("countryOfBirth") || {}).textContent = params.get("countryOfBirth");
+(document.getElementById("familyName") || {}).textContent = params.get("familyName");
+(document.getElementById("fathersFamilyName") || {}).textContent = params.get("fathersFamilyName");
+(document.getElementById("mothersFamilyName") || {}).textContent = params.get("mothersFamilyName");
+(document.getElementById("birthPlace") || {}).textContent = params.get("birthPlace");
+(document.getElementById("address") || {}).textContent = params.get("address");
 
 
 function closePage(){
