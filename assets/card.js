@@ -1,3 +1,4 @@
+var params = new URLSearchParams(window.location.search);
 localStorage.getItem("zdjecie")
 var confirmElement = document.querySelector(".confirm");
 document.getElementById("pole_sex").textContent =
