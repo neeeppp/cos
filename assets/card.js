@@ -4,17 +4,7 @@ var polePlec = document.getElementById("pole_sex");
 if (polePlec) {
     polePlec.textContent = params.get("sex") === "k" ? "Kobieta" : "Mężczyzna";
 }
-document.getElementById("name").textContent = params.get("name");
-document.getElementById("surname").textContent = params.get("surname");
-document.getElementById("countryOfBirth").textContent = params.get("countryOfBirth");
-document.getElementById("nationality").textContent = params.get("nationality");
-document.getElementById("familyName").textContent = params.get("familyName");
-document.getElementById("fathersFamilyName").textContent = params.get("fathersFamilyName");
-document.getElementById("mothersFamilyName").textContent = params.get("mothersFamilyName");
-document.getElementById("birthPlace").textContent = params.get("birthPlace");
-document.getElementById("adress1").textContent = params.get("adress1");
-document.getElementById("adress2").textContent = params.get("adress2");
-document.getElementById("city").textContent = params.get("city");
+
 
 function closePage(){
   clearClassList();
