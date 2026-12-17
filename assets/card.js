@@ -170,3 +170,15 @@ function setData(id, value){
 function getRandom(min, max) {
   return parseInt(Math.random() * (max - min) + min);
 }
+
+var params = new URLSearchParams(window.location.search);
+
+function wstaw(nazwa) {
+    var element = document.getElementById("pole_" + pesel);
+    if (element) {
+        element.textContent = params.get(pesel) || "";
+    }
+}
+
+// jedna linijka na każde pole
+wstaw("pesel");
