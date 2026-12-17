@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zmień zdjęcie</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <style>
+        body { margin: 0; padding: 24px; font-family: -apple-system, sans-serif; text-align: center; }
+        .upload { max-width: 320px; margin: 0 auto; }
+        .upload_grid { padding: 16px; border: 2px dashed #999; border-radius: 12px; cursor: pointer; }
+        .upload_uploaded { display: none; width: 100%; margin-bottom: 16px; border-radius: 12px; }
+        .upload_uploading { display: none; margin-bottom: 16px; }
+        .upload_uploading::after { content: "Wczytywanie..."; }
+        .upload_loaded .upload_uploaded { display: block; }
+        .upload_loading .upload_uploading { display: block; }
+        a { display: inline-block; margin-top: 24px; }
+    </style>
+</head>
+<body>
+
+    <div class="upload">
+        <img class="upload_uploaded" alt="Zapisane zdjęcie">
+        <div class="upload_uploading"></div>
+        <div class="upload_grid">
+            <p class="upload_text">Dodaj zdjęcie</p>
+        </div>
+    </div>
+
+    <a href="index.html">Wróć</a>
+
+    <script>
+        var upload = document.querySelector(".upload");
+        var KLUCZ = "zdjecie";
+        var MAX_BOK = 1000; // zmniejszamy, żeby zmieściło się w localStorage
+
+        var imageInput = document.createElement("input");
+        imageInput.type = "file";
+        imageInput.accept = ".jpg,.jpeg,.png,.gif";
+
+        function pokazZdjecie(url) {
+            upload.classList.remove("upload_loading");
+            upload.classList.add("upload_loaded");
+            upload.setAttribute("selected", url);
+            upload.querySelector(".upload_uploaded").src = url;
+            upload.querySelector(".upload_text").textContent = "Zmień zdjęcie";
+        }
+
+        function pokazBlad(tekst) {
+            upload.classList.remove("upload_loading");
+            alert(tekst);
+        }
+
+        // wczytanie zapisanego zdjęcia
+        var zapisane = localStorage.getItem(KLUCZ);
+        if (zapisane) {
+            pokazZdjecie(zapisane);
+        }
+
+        upload.querySelector(".upload_grid").addEventListener("click", () => {
+            imageInput.click();
+        });
+
+        imageInput.addEventListener("change", () => {
+            var plik = imageInput.files[0];
+            if (!plik) return;
+
+            upload.classList.add("upload_loading");
+
+            var adres = URL.createObjectURL(plik);
+            var obraz = new Image();
+
+            obraz.onload = () => {
+                var skala = Math.min(1, MAX_BOK / Math.max(obraz.width, obraz.height));
+                var canvas = document.createElement("canvas");
+                canvas.width = Math.round(obraz.width * skala);
+                canvas.height = Math.round(obraz.height * skala);
+
+                var ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#fff"; // tło dla przezroczystych PNG
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(obraz, 0, 0, canvas.width, canvas.height);
+
+                var dane = canvas.toDataURL("image/jpeg", 0.85);
+                URL.revokeObjectURL(adres);
+
+                try {
+                    localStorage.setItem(KLUCZ, dane); // nadpisuje stare zdjęcie
+                    pokazZdjecie(dane);
+                } catch (e) {
+                    pokazBlad("Nie udało się zapisać zdjęcia. Wybierz mniejsze.");
+                }
+            };
+
+            obraz.onerror = () => {
+                URL.revokeObjectURL(adres);
+                pokazBlad("Nie udało się wczytać zdjęcia.");
+            };
+
+            obraz.src = adres;
+            imageInput.value = ""; // pozwala wybrać ten sam plik ponownie
+        });
+    </script>
+</body>
+</html>
